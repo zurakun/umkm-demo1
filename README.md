@@ -1,6 +1,6 @@
 # Cireng Isi by Anggel (situs demo)
 
-Situs statis satu halaman untuk UMKM Cireng Isi by Anggel, Rancapanggung dan Cililin, Bandung Barat. Dibuat dengan Vite, TypeScript, Tailwind CSS v4, dan GSAP ScrollTrigger. Tidak ada backend, database, atau layanan pihak ketiga selain embed Google Maps dan Google Fonts.
+Situs statis satu halaman untuk UMKM Cireng Isi by Anggel, Rancapanggung dan Cililin, Bandung Barat. Dibuat dengan Vite, TypeScript, Tailwind CSS v4, dan GSAP ScrollTrigger. Tidak ada backend, database, atau layanan pihak ketiga selain Google Maps (embed di layar lebar), Google Fonts, dan tile OpenStreetMap yang sudah dijadikan gambar peta statis untuk ponsel.
 
 ## Menjalankan
 
@@ -20,6 +20,10 @@ Di Windows, kalau `npm` diblokir kebijakan PowerShell, pakai `npm.cmd`.
 3. **Sitemap dan canonical.** Belum dibuat karena domain resmi belum ada. Setelah domain diketahui, tambahkan `sitemap.xml`, `robots.txt` berisi baris `Sitemap:`, dan `og:image` memakai URL absolut.
 4. **Foto.** Sepuluh foto di `public/images/` berasal dari konten TikTok `@ownercireng_angell` dan sebagian punya teks tempelan dari video. Ganti dengan foto asli tanpa tempelan kalau owner punya.
 5. **Data yang perlu dikonfirmasi owner.** Ejaan "Anggel" vs "angel", nomor telepon, alamat kedua cabang, jam buka, dan harga bertanda rentang (Tempura, Basreng chili oil, Pisang kembung, Roti bakar).
+
+## Peta di ponsel
+
+Di layar di bawah 860px, bagian Lokasi memakai gambar peta statis `public/images/map-rancapanggung.webp` dan `map-cililin.webp` (dibuat dari tile OpenStreetMap, atribusi tampil di pojok peta), bukan iframe Google Maps. Ini menghindari bug Chrome 159/160 Device Mode yang menggambar iframe lintas situs hanya seperempat ukuran saat DPR emulasi berbeda dengan DPR layar, dan membuat ponsel lebih ringan. Di layar 860px ke atas tetap memakai embed Google Maps yang dimuat saat mendekati viewport. Gambar peta hanya perlu dibuat ulang kalau titik koordinat cabang berubah.
 
 ## Struktur
 
